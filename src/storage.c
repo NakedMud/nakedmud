@@ -354,7 +354,7 @@ bool skip_indent(FILEBUF *fb, int indent) {
 // return true. otherwise, return false.
 //
 bool storage_end(FILEBUF *fb) {
-  char c = fbgetc(fb);
+  int c = fbgetc(fb);
   if(c == SET_MARKER || c == EOF) {
     // also skip the newline that comes after us
     fbgetc(fb);
@@ -381,7 +381,7 @@ char parse_type(FILEBUF *fb) {
 //
 char *parse_key(FILEBUF *fb) {
   static char buf[SMALL_BUFFER];
-  char c;
+  int c;
   int  i = 0;
   // parse up to the colon, which is the marker for the end of the key
   while((c = fbgetc(fb)) != EOF) {
@@ -404,13 +404,15 @@ char *parse_line(FILEBUF *fb) {
   static BUFFER *buf = NULL;
   static char   sbuf[SMALL_BUFFER];
   int              i = 0;
+  int              c = 0;
   if(buf == NULL)
     buf = newBuffer(1);
   bufferClear(buf);
   *sbuf = 0;
 
   // fill up our small buffer to max, then copy it over
-  for(i = 0; (sbuf[i] = fbgetc(fb)) != EOF && sbuf[i] != '\n';) {
+  for(i = 0; (c = fbgetc(fb)) != EOF && c != '\n';) {
+    sbuf[i] = c;
     if(i < SMALL_BUFFER-2)
       i++;
     else {
@@ -421,9 +423,8 @@ char *parse_line(FILEBUF *fb) {
     }
   }
 
-  // we found the newline
-  if(sbuf[i] == '\n')
-    sbuf[i] = '\0';
+  // null-terminate (whether we hit '\n' or EOF)
+  sbuf[i] = '\0';
   bufferCat(buf, sbuf);
   return strdup(bufferString(buf));
 }

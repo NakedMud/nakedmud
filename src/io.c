@@ -101,7 +101,7 @@ BUFFER *read_file(const char *file) {
     return NULL;
   else {
     BUFFER *buf = newBuffer(MAX_BUFFER);
-    char     ch = '\0';
+    int      ch = '\0';
 
     while((ch = getc(fl)) != EOF)
       bprintf(buf, "%c", ch);

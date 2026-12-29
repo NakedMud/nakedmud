@@ -94,7 +94,7 @@ void fbflush(FILEBUF *fb) {
 
 //
 // return the next char in the buffered file
-char fbgetc(FILEBUF *fb) {
+int fbgetc(FILEBUF *fb) {
   if(fb->pos >= bufferLength(fb->buf))
     return EOF;
   else

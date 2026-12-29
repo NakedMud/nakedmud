@@ -25,7 +25,7 @@ void fbflush(FILEBUF *buf);
 
 //
 // return the next char in the buffered file
-char fbgetc(FILEBUF *buf);
+int fbgetc(FILEBUF *buf);
 
 //
 // print the formatting to the file
